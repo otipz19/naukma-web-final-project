@@ -17,3 +17,6 @@
 npm-debug.log
 *.pdf
 *.md
+
+# json-server runtime database
+/server/db.json
