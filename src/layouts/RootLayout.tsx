@@ -1,5 +1,6 @@
-import { NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router';
 import { paths } from '../app/paths';
+import styles from './RootLayout.module.scss';
 
 const temporaryLinks = [
   { to: paths.home, label: 'Головна' },
@@ -15,23 +16,29 @@ const temporaryLinks = [
 
 export function RootLayout() {
   return (
-    <>
-      <header>
-        <nav>
-          <ul>
-            {temporaryLinks.map((link) => (
-              <li key={link.to}>
-                <NavLink to={link.to} end>
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+    <div className={styles.layout}>
+      <header className={styles.header}>
+        <div className={styles.headerInner}>
+          <Link to={paths.home} className={styles.brand}>
+            Калина
+          </Link>
+          <nav className={styles.temporaryNav}>
+            <ul>
+              {temporaryLinks.map((link) => (
+                <li key={link.to}>
+                  <NavLink to={link.to} end>
+                    {link.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </header>
-      <main>
+      <main className={styles.content}>
         <Outlet />
       </main>
-    </>
+      <ScrollRestoration />
+    </div>
   );
 }

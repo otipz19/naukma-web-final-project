@@ -37,4 +37,8 @@
   --shadow-md: 0 4px 12px rgb(0 0 0 / 12%);
 
   --transition-fast: 150ms ease;
+
+  --layout-max-width: 1200px;
+  --layout-gutter: var(--space-4);
+  --layout-gutter-wide: var(--space-6);
 }
