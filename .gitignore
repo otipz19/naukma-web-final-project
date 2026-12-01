@@ -17,6 +17,7 @@
 npm-debug.log
 *.pdf
 *.md
+.claude
 
 # json-server runtime database
 /server/db.json
