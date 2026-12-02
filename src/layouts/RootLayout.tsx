@@ -2,6 +2,7 @@ import { AppShell, Container } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { useId } from 'react';
 import { Outlet, ScrollRestoration } from 'react-router';
+import { PageBreadcrumbs } from '../components/breadcrumbs/PageBreadcrumbs';
 import { MobileMenu } from '../components/navigation/MobileMenu';
 import { SiteHeader } from '../components/header/SiteHeader';
 
@@ -33,6 +34,7 @@ export function RootLayout() {
       </AppShell.Navbar>
       <AppShell.Main>
         <Container size="lg" py="lg">
+          <PageBreadcrumbs />
           <Outlet />
         </Container>
       </AppShell.Main>
