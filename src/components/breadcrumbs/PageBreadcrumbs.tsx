@@ -6,11 +6,7 @@ import styles from './PageBreadcrumbs.module.scss';
 export function PageBreadcrumbs() {
   const crumbs = useMatches()
     .filter(hasBreadcrumb)
-    .map(({ id, pathname, handle }) => ({
-      id,
-      label: handle.breadcrumb.label,
-      to: handle.breadcrumb.to ?? pathname,
-    }));
+    .map(({ id, pathname, handle }) => ({ id, label: handle.breadcrumb, to: pathname }));
 
   if (crumbs.length < 2) {
     return null;

@@ -2,14 +2,11 @@ import type { ReactNode } from 'react';
 import type { UIMatch } from 'react-router';
 
 export interface BreadcrumbHandle {
-  breadcrumb: {
-    label: ReactNode;
-    to?: string;
-  };
+  breadcrumb: ReactNode;
 }
 
-export function breadcrumb(label: ReactNode, to?: string): BreadcrumbHandle {
-  return { breadcrumb: { label, to } };
+export function breadcrumb(label: ReactNode): BreadcrumbHandle {
+  return { breadcrumb: label };
 }
 
 export function hasBreadcrumb(match: UIMatch): match is UIMatch<unknown, BreadcrumbHandle> {

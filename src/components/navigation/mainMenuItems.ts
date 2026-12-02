@@ -10,6 +10,5 @@ export type MainMenuItem = ({ kind: 'link' } & MenuLink) | { kind: 'catalog'; la
 export const mainMenuItems: MainMenuItem[] = [
   { kind: 'link', label: 'Головна', to: paths.home },
   { kind: 'catalog', label: 'Каталог' },
-  { kind: 'link', label: 'Про нас', to: paths.about },
   { kind: 'link', label: 'Контакти', to: paths.contacts },
 ];
