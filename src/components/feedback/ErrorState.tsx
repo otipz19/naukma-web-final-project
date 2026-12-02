@@ -4,12 +4,17 @@ import { getErrorMessage } from './getErrorMessage';
 
 interface ErrorStateProps {
   error: unknown;
+  title?: string;
   onRetry?: () => void;
 }
 
-export function ErrorState({ error, onRetry }: ErrorStateProps) {
+export function ErrorState({
+  error,
+  title = 'Не вдалося завантажити дані',
+  onRetry,
+}: ErrorStateProps) {
   return (
-    <Alert color="red" title="Не вдалося завантажити дані" icon={<IconAlertCircle />}>
+    <Alert color="red" title={title} icon={<IconAlertCircle />}>
       <Stack align="flex-start" gap="sm">
         <Text size="sm">{getErrorMessage(error)}</Text>
         {onRetry && (

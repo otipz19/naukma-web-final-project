@@ -11,6 +11,7 @@ interface CartState {
   add: (productId: string) => void;
   setQuantity: (productId: string, quantity: number) => void;
   remove: (productId: string) => void;
+  clear: () => void;
 }
 
 const useCartStore = create<CartState>()(
@@ -31,6 +32,7 @@ const useCartStore = create<CartState>()(
         })),
       remove: (productId) =>
         set(({ items }) => ({ items: items.filter((item) => item.productId !== productId) })),
+      clear: () => set({ items: [] }),
     }),
     { name: 'kalyna-cart' },
   ),
@@ -58,4 +60,8 @@ export function useSetCartQuantity(): (productId: string, quantity: number) => v
 
 export function useRemoveFromCart(): (productId: string) => void {
   return useCartStore((state) => state.remove);
+}
+
+export function useClearCart(): () => void {
+  return useCartStore((state) => state.clear);
 }
