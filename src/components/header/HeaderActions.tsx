@@ -1,8 +1,9 @@
-import { Box, Group } from '@mantine/core';
+import { Box, Group, Indicator } from '@mantine/core';
 import { IconHeart, IconShoppingCart } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router';
 import { paths } from '../../app/paths';
+import { useFavoritesCount } from '../../stores/favoritesStore';
 import styles from './HeaderActions.module.scss';
 
 interface HeaderActionsProps {
@@ -10,6 +11,8 @@ interface HeaderActionsProps {
 }
 
 export function HeaderActions({ onNavigate }: HeaderActionsProps) {
+  const favoritesCount = useFavoritesCount();
+
   return (
     <Group component="ul" gap="md" wrap="nowrap" className={styles.actions}>
       <li>
@@ -17,6 +20,7 @@ export function HeaderActions({ onNavigate }: HeaderActionsProps) {
           to={paths.favorites}
           icon={<IconHeart size={22} stroke={1.75} />}
           label="Обране"
+          count={favoritesCount}
           onNavigate={onNavigate}
         />
       </li>
@@ -36,13 +40,18 @@ interface ActionLinkProps {
   to: string;
   icon: ReactNode;
   label: string;
+  count?: number;
   onNavigate: () => void;
 }
 
-function ActionLink({ to, icon, label, onNavigate }: ActionLinkProps) {
+function ActionLink({ to, icon, label, count = 0, onNavigate }: ActionLinkProps) {
+  const accessibleLabel = count > 0 ? `${label}: ${count}` : label;
+
   return (
-    <NavLink to={to} className={styles.action} aria-label={label} onClick={onNavigate}>
-      {icon}
+    <NavLink to={to} className={styles.action} aria-label={accessibleLabel} onClick={onNavigate}>
+      <Indicator label={count} size={16} disabled={count === 0}>
+        {icon}
+      </Indicator>
       <Box component="span" visibleFrom="md">
         {label}
       </Box>

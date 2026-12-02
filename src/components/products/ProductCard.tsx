@@ -1,6 +1,7 @@
 import { AspectRatio, Badge, Card, Group, Image, Rating, Stack, Text } from '@mantine/core';
 import type { Product } from '../../types/product';
 import { formatPrice } from '../../utils/formatPrice';
+import { FavoriteButton } from './FavoriteButton';
 
 interface ProductCardProps {
   product: Product;
@@ -15,9 +16,12 @@ export function ProductCard({ product }: ProductCardProps) {
         </AspectRatio>
       </Card.Section>
       <Stack gap="xs" mt="md" flex={1}>
-        <Text fw={700} lineClamp={2}>
-          {product.name}
-        </Text>
+        <Group justify="space-between" align="flex-start" wrap="nowrap" gap="xs">
+          <Text fw={700} lineClamp={2}>
+            {product.name}
+          </Text>
+          <FavoriteButton productId={product.id} />
+        </Group>
         <Text size="sm" c="dimmed" lineClamp={3}>
           {product.description}
         </Text>
