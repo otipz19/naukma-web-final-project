@@ -23,15 +23,9 @@ export const router = createBrowserRouter([
           { index: true, element: <HomePage /> },
           {
             path: 'catalog',
+            element: <CatalogPage />,
             handle: breadcrumb('Каталог'),
-            children: [
-              { index: true, element: <CatalogPage /> },
-              {
-                path: ':categoryId',
-                element: <CatalogPage />,
-                handle: breadcrumb(<CategoryCrumbLabel />),
-              },
-            ],
+            children: [{ path: ':categoryId', handle: breadcrumb(<CategoryCrumbLabel />) }],
           },
           { path: 'favorites', element: <FavoritesPage />, handle: breadcrumb('Обране') },
           { path: 'cart', element: <CartPage />, handle: breadcrumb('Кошик') },

@@ -1,0 +1,9 @@
+.toolbar {
+  align-items: end;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  min-height: var(--input-height-sm);
+}
