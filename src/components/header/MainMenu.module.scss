@@ -1,22 +1,67 @@
+@use '../../styles/breakpoints';
+
+.menu {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  display: none;
+  // For an absolutely positioned box, 100% here is the header's height
+  max-height: calc(100dvh - 100%);
+  overflow-y: auto;
+  background-color: var(--color-primary);
+  border-block-start: 1px solid var(--color-divider-on-primary);
+  box-shadow: var(--shadow-md);
+
+  &[data-open='true'] {
+    display: block;
+  }
+
+  @include breakpoints.respond-to(md) {
+    position: static;
+    display: block;
+    max-height: none;
+    overflow: visible;
+    background: none;
+    border-block-start: 0;
+    box-shadow: none;
+  }
+}
+
 .list {
   display: flex;
-  align-items: center;
-  padding: 0;
+  flex-direction: column;
+  padding: var(--space-2) var(--layout-gutter);
   list-style: none;
+
+  @include breakpoints.respond-to(md) {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+  }
 }
 
 .item {
   position: relative;
-  display: flex;
-  align-items: center;
-  padding-inline: var(--space-4);
 
   & + & {
-    border-inline-start: 1px solid var(--color-divider-on-primary);
+    border-block-start: 1px solid var(--color-divider-on-primary);
+  }
+
+  @include breakpoints.respond-to(md) {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--space-4);
+
+    & + & {
+      border-block-start: 0;
+      border-inline-start: 1px solid var(--color-divider-on-primary);
+    }
   }
 }
 
 .link {
+  display: block;
+  padding-block: var(--space-3);
   font-weight: var(--font-weight-semibold);
   color: inherit;
   text-decoration: none;
@@ -25,13 +70,19 @@
   &[aria-current='page'] {
     color: var(--color-accent);
   }
+
+  @include breakpoints.respond-to(md) {
+    padding-block: 0;
+  }
 }
 
 .submenuToggle {
-  display: inline-flex;
+  display: flex;
   gap: var(--space-1);
   align-items: center;
-  padding: 0;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-3) 0;
   font-weight: var(--font-weight-semibold);
   color: inherit;
   cursor: pointer;
@@ -50,33 +101,58 @@
   &[aria-expanded='true'] svg {
     transform: rotate(180deg);
   }
+
+  @include breakpoints.respond-to(md) {
+    display: inline-flex;
+    justify-content: flex-start;
+    width: auto;
+    padding: 0;
+  }
 }
 
 .submenu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  z-index: 1;
-  min-width: 14rem;
-  padding: var(--space-2) 0;
+  padding: 0 0 var(--space-2) var(--space-4);
   list-style: none;
-  background-color: var(--color-surface);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+
+  @include breakpoints.respond-to(md) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1;
+    min-width: 14rem;
+    padding: var(--space-2) 0;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
 }
 
 .submenuLink {
   display: block;
-  padding: var(--space-2) var(--space-4);
-  color: var(--color-text);
+  padding-block: var(--space-2);
+  color: inherit;
   text-decoration: none;
 
   &:hover {
-    background-color: var(--color-bg);
+    color: var(--color-accent);
   }
 
   &[aria-current='page'] {
     font-weight: var(--font-weight-bold);
-    color: var(--color-primary);
+    color: var(--color-accent);
+  }
+
+  @include breakpoints.respond-to(md) {
+    padding-inline: var(--space-4);
+    color: var(--color-text);
+
+    &:hover {
+      color: var(--color-text);
+      background-color: var(--color-bg);
+    }
+
+    &[aria-current='page'] {
+      color: var(--color-primary);
+    }
   }
 }

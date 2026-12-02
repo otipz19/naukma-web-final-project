@@ -1,19 +1,38 @@
+@use '../../styles/breakpoints';
+
 .actions {
   display: flex;
-  gap: var(--space-4);
+  gap: var(--space-1);
   padding: 0;
   list-style: none;
+
+  @include breakpoints.respond-to(md) {
+    gap: var(--space-4);
+  }
 }
 
 .action {
   display: inline-flex;
   gap: var(--space-2);
   align-items: center;
+  padding: var(--space-2);
   color: inherit;
   text-decoration: none;
 
   &:hover,
   &[aria-current='page'] {
     color: var(--color-accent);
+  }
+
+  @include breakpoints.respond-to(md) {
+    padding: 0;
+  }
+}
+
+.label {
+  display: none;
+
+  @include breakpoints.respond-to(md) {
+    display: inline;
   }
 }

@@ -4,16 +4,26 @@ import { paths } from '../../app/paths';
 import { CatalogMenuItem } from './CatalogMenuItem';
 import styles from './MainMenu.module.scss';
 
-export function MainMenu() {
+interface MainMenuProps {
+  id: string;
+  isOpen: boolean;
+  onNavigate: () => void;
+}
+
+export function MainMenu({ id, isOpen, onNavigate }: MainMenuProps) {
   return (
-    <nav aria-label="Головне меню">
+    <nav id={id} className={styles.menu} data-open={isOpen} aria-label="Головне меню">
       <ul className={styles.list}>
-        <MenuLinkItem to={paths.home} end>
+        <MenuLinkItem to={paths.home} end onNavigate={onNavigate}>
           Головна
         </MenuLinkItem>
-        <CatalogMenuItem />
-        <MenuLinkItem to={paths.about}>Про нас</MenuLinkItem>
-        <MenuLinkItem to={paths.contacts}>Контакти</MenuLinkItem>
+        <CatalogMenuItem onNavigate={onNavigate} />
+        <MenuLinkItem to={paths.about} onNavigate={onNavigate}>
+          Про нас
+        </MenuLinkItem>
+        <MenuLinkItem to={paths.contacts} onNavigate={onNavigate}>
+          Контакти
+        </MenuLinkItem>
       </ul>
     </nav>
   );
@@ -22,13 +32,14 @@ export function MainMenu() {
 interface MenuLinkItemProps {
   to: string;
   end?: boolean;
+  onNavigate: () => void;
   children: ReactNode;
 }
 
-function MenuLinkItem({ to, end, children }: MenuLinkItemProps) {
+function MenuLinkItem({ to, end, onNavigate, children }: MenuLinkItemProps) {
   return (
     <li className={styles.item}>
-      <NavLink to={to} end={end} className={styles.link}>
+      <NavLink to={to} end={end} className={styles.link} onClick={onNavigate}>
         {children}
       </NavLink>
     </li>

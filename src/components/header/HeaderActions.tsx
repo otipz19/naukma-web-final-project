@@ -1,23 +1,43 @@
+import type { ReactNode } from 'react';
 import { NavLink } from 'react-router';
 import { paths } from '../../app/paths';
 import { CartIcon, HeartIcon } from '../icons/icons';
 import styles from './HeaderActions.module.scss';
 
-export function HeaderActions() {
+interface HeaderActionsProps {
+  onNavigate: () => void;
+}
+
+export function HeaderActions({ onNavigate }: HeaderActionsProps) {
   return (
     <ul className={styles.actions}>
       <li>
-        <NavLink to={paths.favorites} className={styles.action}>
-          <HeartIcon />
-          Обране
-        </NavLink>
+        <ActionLink
+          to={paths.favorites}
+          icon={<HeartIcon />}
+          label="Обране"
+          onNavigate={onNavigate}
+        />
       </li>
       <li>
-        <NavLink to={paths.cart} className={styles.action}>
-          <CartIcon />
-          Кошик
-        </NavLink>
+        <ActionLink to={paths.cart} icon={<CartIcon />} label="Кошик" onNavigate={onNavigate} />
       </li>
     </ul>
+  );
+}
+
+interface ActionLinkProps {
+  to: string;
+  icon: ReactNode;
+  label: string;
+  onNavigate: () => void;
+}
+
+function ActionLink({ to, icon, label, onNavigate }: ActionLinkProps) {
+  return (
+    <NavLink to={to} className={styles.action} aria-label={label} onClick={onNavigate}>
+      {icon}
+      <span className={styles.label}>{label}</span>
+    </NavLink>
   );
 }

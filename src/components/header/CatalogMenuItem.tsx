@@ -8,7 +8,11 @@ import type { Category } from '../../types/category';
 import { ChevronDownIcon } from '../icons/icons';
 import styles from './MainMenu.module.scss';
 
-export function CatalogMenuItem() {
+interface CatalogMenuItemProps {
+  onNavigate: () => void;
+}
+
+export function CatalogMenuItem({ onNavigate }: CatalogMenuItemProps) {
   const submenu = useDisclosure();
   const itemRef = useRef<HTMLLIElement>(null);
   const submenuId = useId();
@@ -21,6 +25,11 @@ export function CatalogMenuItem() {
     if (!event.currentTarget.contains(event.relatedTarget)) {
       submenu.close();
     }
+  }
+
+  function closeAfterNavigation() {
+    submenu.close();
+    onNavigate();
   }
 
   return (
@@ -37,7 +46,7 @@ export function CatalogMenuItem() {
         <ChevronDownIcon />
       </button>
       {submenu.isOpen && (
-        <CatalogSubmenu id={submenuId} categories={categories} onNavigate={submenu.close} />
+        <CatalogSubmenu id={submenuId} categories={categories} onNavigate={closeAfterNavigation} />
       )}
     </li>
   );
