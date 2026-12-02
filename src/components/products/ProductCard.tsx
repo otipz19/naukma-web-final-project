@@ -1,6 +1,7 @@
 import { AspectRatio, Badge, Card, Group, Image, Rating, Stack, Text } from '@mantine/core';
 import type { Product } from '../../types/product';
 import { formatPrice } from '../../utils/formatPrice';
+import { AddToCartButton } from './AddToCartButton';
 import { FavoriteButton } from './FavoriteButton';
 
 interface ProductCardProps {
@@ -30,7 +31,9 @@ export function ProductCard({ product }: ProductCardProps) {
           <Text fw={700} fz="lg">
             {formatPrice(product.price)}
           </Text>
-          {!product.inStock && (
+          {product.inStock ? (
+            <AddToCartButton productId={product.id} />
+          ) : (
             <Badge color="gray" variant="light">
               Немає в наявності
             </Badge>

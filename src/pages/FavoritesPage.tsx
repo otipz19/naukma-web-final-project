@@ -6,16 +6,15 @@ import { EmptyState } from '../components/feedback/EmptyState';
 import { ErrorState } from '../components/feedback/ErrorState';
 import { LoadingState } from '../components/feedback/LoadingState';
 import { ProductGrid } from '../components/products/ProductGrid';
-import { useProducts } from '../queries/useProducts';
+import { useProductsById } from '../queries/useProductsById';
 import { useFavoriteIds } from '../stores/favoritesStore';
-import type { Product } from '../types/product';
 
 export function FavoritesPage() {
-  const products = useProducts();
+  const products = useProductsById();
   const favoriteIds = useFavoriteIds();
 
   const favoriteProducts = useMemo(
-    () => selectByIds(products.data ?? [], favoriteIds),
+    () => favoriteIds.flatMap((id) => products.data?.get(id) ?? []),
     [products.data, favoriteIds],
   );
 
@@ -43,9 +42,4 @@ export function FavoritesPage() {
       )}
     </>
   );
-}
-
-function selectByIds(products: Product[], ids: string[]): Product[] {
-  const productsById = new Map(products.map((product) => [product.id, product]));
-  return ids.flatMap((id) => productsById.get(id) ?? []);
 }

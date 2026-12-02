@@ -3,6 +3,7 @@ import { IconHeart, IconShoppingCart } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router';
 import { paths } from '../../app/paths';
+import { useCartCount } from '../../stores/cartStore';
 import { useFavoritesCount } from '../../stores/favoritesStore';
 import styles from './HeaderActions.module.scss';
 
@@ -12,6 +13,7 @@ interface HeaderActionsProps {
 
 export function HeaderActions({ onNavigate }: HeaderActionsProps) {
   const favoritesCount = useFavoritesCount();
+  const cartCount = useCartCount();
 
   return (
     <Group component="ul" gap="md" wrap="nowrap" className={styles.actions}>
@@ -29,6 +31,7 @@ export function HeaderActions({ onNavigate }: HeaderActionsProps) {
           to={paths.cart}
           icon={<IconShoppingCart size={22} stroke={1.75} />}
           label="Кошик"
+          count={cartCount}
           onNavigate={onNavigate}
         />
       </li>
