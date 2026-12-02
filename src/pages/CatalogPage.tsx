@@ -1,3 +1,4 @@
+import { Text, Title } from '@mantine/core';
 import { useParams } from 'react-router';
 
 export function CatalogPage() {
@@ -5,8 +6,8 @@ export function CatalogPage() {
 
   return (
     <>
-      <h1>Каталог</h1>
-      {categoryId && <p>Категорія: {categoryId}</p>}
+      <Title order={1}>Каталог</Title>
+      {categoryId && <Text>Категорія: {categoryId}</Text>}
     </>
   );
 }

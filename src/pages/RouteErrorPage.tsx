@@ -1,3 +1,4 @@
+import { Button, Stack, Text, Title } from '@mantine/core';
 import { Link, useRouteError } from 'react-router';
 import { paths } from '../app/paths';
 
@@ -6,10 +7,12 @@ export function RouteErrorPage() {
   console.error(error);
 
   return (
-    <section>
-      <h1>Щось пішло не так</h1>
-      <p>Спробуйте оновити сторінку. Якщо помилка повториться, поверніться пізніше.</p>
-      <Link to={paths.home}>На головну</Link>
-    </section>
+    <Stack component="section" align="flex-start">
+      <Title order={1}>Щось пішло не так</Title>
+      <Text>Спробуйте оновити сторінку. Якщо помилка повториться, поверніться пізніше.</Text>
+      <Button component={Link} to={paths.home}>
+        На головну
+      </Button>
+    </Stack>
   );
 }

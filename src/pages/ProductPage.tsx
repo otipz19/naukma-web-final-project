@@ -1,7 +1,8 @@
+import { Title } from '@mantine/core';
 import { useParams } from 'react-router';
 
 export function ProductPage() {
   const { productId } = useParams();
 
-  return <h1>Товар {productId}</h1>;
+  return <Title order={1}>Товар {productId}</Title>;
 }

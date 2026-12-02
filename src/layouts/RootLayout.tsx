@@ -1,15 +1,42 @@
+import { AppShell, Container } from '@mantine/core';
+import { useDisclosure } from '@mantine/hooks';
+import { useId } from 'react';
 import { Outlet, ScrollRestoration } from 'react-router';
+import { MobileMenu } from '../components/navigation/MobileMenu';
 import { SiteHeader } from '../components/header/SiteHeader';
-import styles from './RootLayout.module.scss';
+
+const HEADER_HEIGHT = 64;
 
 export function RootLayout() {
+  const [isMenuOpen, menu] = useDisclosure();
+  const mobileMenuId = useId();
+
   return (
-    <div className={styles.layout}>
-      <SiteHeader />
-      <main className={styles.content}>
-        <Outlet />
-      </main>
+    <AppShell
+      header={{ height: HEADER_HEIGHT }}
+      navbar={{
+        width: 300,
+        breakpoint: 'md',
+        collapsed: { desktop: true, mobile: !isMenuOpen },
+      }}
+    >
+      <AppShell.Header>
+        <SiteHeader
+          isMenuOpen={isMenuOpen}
+          mobileMenuId={mobileMenuId}
+          onMenuToggle={menu.toggle}
+          onNavigate={menu.close}
+        />
+      </AppShell.Header>
+      <AppShell.Navbar id={mobileMenuId}>
+        <MobileMenu onNavigate={menu.close} />
+      </AppShell.Navbar>
+      <AppShell.Main>
+        <Container size="lg" py="lg">
+          <Outlet />
+        </Container>
+      </AppShell.Main>
       <ScrollRestoration />
-    </div>
+    </AppShell>
   );
 }

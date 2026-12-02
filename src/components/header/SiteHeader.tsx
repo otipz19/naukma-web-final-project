@@ -1,36 +1,49 @@
-import { useId, useRef } from 'react';
+import { Anchor, Burger, Container, Group } from '@mantine/core';
 import { Link } from 'react-router';
 import { paths } from '../../app/paths';
-import { useDisclosure } from '../../hooks/useDisclosure';
-import { useDismiss } from '../../hooks/useDismiss';
-import { BurgerButton } from './BurgerButton';
+import { DesktopMenu } from '../navigation/DesktopMenu';
 import { HeaderActions } from './HeaderActions';
-import { MainMenu } from './MainMenu';
-import styles from './SiteHeader.module.scss';
 
-export function SiteHeader() {
-  const mobileMenu = useDisclosure();
-  const headerRef = useRef<HTMLElement>(null);
-  const menuId = useId();
+interface SiteHeaderProps {
+  isMenuOpen: boolean;
+  mobileMenuId: string;
+  onMenuToggle: () => void;
+  onNavigate: () => void;
+}
 
-  useDismiss(headerRef, mobileMenu.close, mobileMenu.isOpen);
-
+export function SiteHeader({
+  isMenuOpen,
+  mobileMenuId,
+  onMenuToggle,
+  onNavigate,
+}: SiteHeaderProps) {
   return (
-    <header ref={headerRef} className={styles.header}>
-      <div className={styles.inner}>
-        <Link to={paths.home} className={styles.brand} onClick={mobileMenu.close}>
+    <Container size="lg" h="100%">
+      <Group h="100%" justify="space-between" wrap="nowrap">
+        <Anchor
+          component={Link}
+          to={paths.home}
+          fz="xl"
+          fw={700}
+          underline="never"
+          onClick={onNavigate}
+        >
           Калина
-        </Link>
-        <MainMenu id={menuId} isOpen={mobileMenu.isOpen} onNavigate={mobileMenu.close} />
-        <div className={styles.end}>
-          <HeaderActions onNavigate={mobileMenu.close} />
-          <BurgerButton
-            isOpen={mobileMenu.isOpen}
-            controlsId={menuId}
-            onClick={mobileMenu.toggle}
+        </Anchor>
+        <DesktopMenu />
+        <Group gap="xs" wrap="nowrap">
+          <HeaderActions onNavigate={onNavigate} />
+          <Burger
+            opened={isMenuOpen}
+            onClick={onMenuToggle}
+            hiddenFrom="md"
+            size="sm"
+            aria-label="Меню"
+            aria-expanded={isMenuOpen}
+            aria-controls={mobileMenuId}
           />
-        </div>
-      </div>
-    </header>
+        </Group>
+      </Group>
+    </Container>
   );
 }

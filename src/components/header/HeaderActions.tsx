@@ -1,7 +1,8 @@
+import { Box, Group } from '@mantine/core';
+import { IconHeart, IconShoppingCart } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router';
 import { paths } from '../../app/paths';
-import { CartIcon, HeartIcon } from '../icons/icons';
 import styles from './HeaderActions.module.scss';
 
 interface HeaderActionsProps {
@@ -10,19 +11,24 @@ interface HeaderActionsProps {
 
 export function HeaderActions({ onNavigate }: HeaderActionsProps) {
   return (
-    <ul className={styles.actions}>
+    <Group component="ul" gap="md" wrap="nowrap" className={styles.actions}>
       <li>
         <ActionLink
           to={paths.favorites}
-          icon={<HeartIcon />}
+          icon={<IconHeart size={22} stroke={1.75} />}
           label="Обране"
           onNavigate={onNavigate}
         />
       </li>
       <li>
-        <ActionLink to={paths.cart} icon={<CartIcon />} label="Кошик" onNavigate={onNavigate} />
+        <ActionLink
+          to={paths.cart}
+          icon={<IconShoppingCart size={22} stroke={1.75} />}
+          label="Кошик"
+          onNavigate={onNavigate}
+        />
       </li>
-    </ul>
+    </Group>
   );
 }
 
@@ -37,7 +43,9 @@ function ActionLink({ to, icon, label, onNavigate }: ActionLinkProps) {
   return (
     <NavLink to={to} className={styles.action} aria-label={label} onClick={onNavigate}>
       {icon}
-      <span className={styles.label}>{label}</span>
+      <Box component="span" visibleFrom="md">
+        {label}
+      </Box>
     </NavLink>
   );
 }

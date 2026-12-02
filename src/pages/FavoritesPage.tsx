@@ -1,3 +1,5 @@
+import { Title } from '@mantine/core';
+
 export function FavoritesPage() {
-  return <h1>Обране</h1>;
+  return <Title order={1}>Обране</Title>;
 }

@@ -1,3 +1,5 @@
+import { Title } from '@mantine/core';
+
 export function HomePage() {
-  return <h1>Головна</h1>;
+  return <Title order={1}>Головна</Title>;
 }
