@@ -1,4 +1,4 @@
-import { Button, Group, Pagination, Stack, Text } from '@mantine/core';
+import { Button, Group, Pagination, Stack, Text, useMatches } from '@mantine/core';
 import type { Product } from '../../types/product';
 import { EmptyState } from '../feedback/EmptyState';
 import { ProductGrid } from '../products/ProductGrid';
@@ -19,6 +19,9 @@ export function CatalogResults({
   onPageChange,
   onResetFilters,
 }: CatalogResultsProps) {
+  const paginationSiblings = useMatches({ base: 0, sm: 1 });
+  const paginationSize = useMatches({ base: 'sm', sm: 'md' });
+
   if (products.length === 0) {
     return (
       <EmptyState
@@ -43,7 +46,13 @@ export function CatalogResults({
       <ProductGrid products={paginate(products, page, PAGE_SIZE)} />
       {totalPages > 1 && (
         <Group justify="center">
-          <Pagination total={totalPages} value={page} onChange={onPageChange} />
+          <Pagination
+            total={totalPages}
+            value={page}
+            onChange={onPageChange}
+            siblings={paginationSiblings}
+            size={paginationSize}
+          />
         </Group>
       )}
     </Stack>
