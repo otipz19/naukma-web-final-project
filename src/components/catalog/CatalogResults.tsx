@@ -4,7 +4,7 @@ import { EmptyState } from '../feedback/EmptyState';
 import { ProductGrid } from '../products/ProductGrid';
 import { paginate } from './productListing';
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 8;
 
 interface CatalogResultsProps {
   products: Product[];

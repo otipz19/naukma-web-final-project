@@ -1,5 +1,11 @@
-import { Title } from '@mantine/core';
+import { FeaturedProducts } from '../components/home/FeaturedProducts';
+import { HeroSlider } from '../components/home/HeroSlider';
 
 export function HomePage() {
-  return <Title order={1}>Головна</Title>;
+  return (
+    <>
+      <HeroSlider />
+      <FeaturedProducts />
+    </>
+  );
 }
